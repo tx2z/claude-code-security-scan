@@ -1,0 +1,227 @@
+---
+description: "[Internal] Report template - use /security-scan instead"
+disable-model-invocation: true
+---
+
+# Security Scan Report
+
+**Date:** {{DATE}}
+**Scope:** {{SCOPE}}
+**Project:** {{PROJECT_NAME}}
+**Tech Stack:** {{TECH_STACK}}
+
+---
+
+## Executive Summary
+
+| Severity | Count | Status |
+|----------|-------|--------|
+| Critical | {{CRITICAL_COUNT}} | {{CRITICAL_STATUS}} |
+| High | {{HIGH_COUNT}} | {{HIGH_STATUS}} |
+| Medium | {{MEDIUM_COUNT}} | {{MEDIUM_STATUS}} |
+| Low | {{LOW_COUNT}} | {{LOW_STATUS}} |
+| Info | {{INFO_COUNT}} | - |
+
+**Total Findings:** {{TOTAL_COUNT}}
+
+### Risk Assessment
+
+{{RISK_SUMMARY}}
+
+### Categories Scanned
+
+{{CATEGORIES_LIST}}
+
+---
+
+## Critical Findings
+
+> **Action Required:** These vulnerabilities pose immediate risk and should be addressed urgently.
+
+{{#CRITICAL_FINDINGS}}
+
+### CRIT-{{INDEX}}: [{{OWASP_ID}}] {{TITLE}}
+
+| Attribute | Value |
+|-----------|-------|
+| **Severity** | Critical |
+| **Category** | {{CATEGORY_NAME}} |
+| **File** | `{{FILE_PATH}}` |
+| **Line** | {{LINE_NUMBER}} |
+
+**Description:**
+{{DESCRIPTION}}
+
+**Impact:**
+{{IMPACT}}
+
+**Vulnerable Code:**
+```{{LANGUAGE}}
+{{CODE_SNIPPET}}
+```
+
+**Remediation:**
+{{REMEDIATION}}
+
+**Secure Code Example:**
+```{{LANGUAGE}}
+{{SECURE_CODE}}
+```
+
+**References:**
+- [OWASP {{OWASP_ID}}]({{OWASP_LINK}})
+
+---
+
+{{/CRITICAL_FINDINGS}}
+
+## High Severity Findings
+
+> **Priority:** Address these findings in the current sprint.
+
+{{#HIGH_FINDINGS}}
+
+### HIGH-{{INDEX}}: [{{OWASP_ID}}] {{TITLE}}
+
+| Attribute | Value |
+|-----------|-------|
+| **Severity** | High |
+| **Category** | {{CATEGORY_NAME}} |
+| **File** | `{{FILE_PATH}}` |
+| **Line** | {{LINE_NUMBER}} |
+
+**Description:**
+{{DESCRIPTION}}
+
+**Impact:**
+{{IMPACT}}
+
+**Vulnerable Code:**
+```{{LANGUAGE}}
+{{CODE_SNIPPET}}
+```
+
+**Remediation:**
+{{REMEDIATION}}
+
+---
+
+{{/HIGH_FINDINGS}}
+
+## Medium Severity Findings
+
+> **Timeline:** Plan to address within 30 days.
+
+{{#MEDIUM_FINDINGS}}
+
+### MED-{{INDEX}}: [{{OWASP_ID}}] {{TITLE}}
+
+- **File:** `{{FILE_PATH}}:{{LINE_NUMBER}}`
+- **Description:** {{DESCRIPTION}}
+- **Remediation:** {{REMEDIATION}}
+
+{{/MEDIUM_FINDINGS}}
+
+---
+
+## Low Severity Findings
+
+> **Timeline:** Address when convenient or during related work.
+
+{{#LOW_FINDINGS}}
+
+- **[{{OWASP_ID}}]** {{TITLE}} - `{{FILE_PATH}}:{{LINE_NUMBER}}`
+  - {{DESCRIPTION}}
+
+{{/LOW_FINDINGS}}
+
+---
+
+## Informational
+
+> These are best practice recommendations, not vulnerabilities.
+
+{{#INFO_FINDINGS}}
+- **[{{OWASP_ID}}]** {{TITLE}} - {{DESCRIPTION}}
+{{/INFO_FINDINGS}}
+
+---
+
+## Recommendations Summary
+
+### Immediate Actions (Critical/High)
+
+1. {{IMMEDIATE_1}}
+2. {{IMMEDIATE_2}}
+3. {{IMMEDIATE_3}}
+
+### Short-Term Improvements (Medium)
+
+1. {{SHORTTERM_1}}
+2. {{SHORTTERM_2}}
+
+### Long-Term Enhancements (Low/Best Practices)
+
+1. {{LONGTERM_1}}
+2. {{LONGTERM_2}}
+
+---
+
+## Appendix
+
+### A. OWASP Categories Reference
+
+#### OWASP Top 10 (Web)
+
+| ID | Name | Description |
+|----|------|-------------|
+| A01 | Broken Access Control | Access restrictions not properly enforced |
+| A02 | Security Misconfiguration | Missing or incorrect security settings |
+| A03 | Software Supply Chain Failures | Vulnerable or malicious dependencies |
+| A04 | Cryptographic Failures | Weak crypto or sensitive data exposure |
+| A05 | Injection | SQL, NoSQL, XSS, Command injection |
+| A06 | Insecure Design | Missing security architecture/threat modeling |
+| A07 | Authentication Failures | Identity verification weaknesses |
+| A08 | Data Integrity Failures | Unsigned data, insecure deserialization |
+| A09 | Security Logging & Alerting | Missing security event logging |
+| A10 | Exceptional Conditions | Poor error handling, failing open |
+
+#### OWASP API Security Top 10
+
+| ID | Name | Description |
+|----|------|-------------|
+| API1 | BOLA | Broken Object Level Authorization |
+| API2 | Broken Authentication | API authentication flaws |
+| API3 | Object Property Auth | Broken property-level authorization |
+| API4 | Unrestricted Resource | No rate limiting/resource limits |
+| API5 | BFLA | Broken Function Level Authorization |
+| API6 | Business Flow Access | Unrestricted sensitive business flows |
+| API7 | SSRF | Server-Side Request Forgery |
+| API8 | Security Misconfiguration | API-specific misconfigurations |
+| API9 | Inventory Management | Improper API inventory/versioning |
+| API10 | Unsafe Consumption | Trusting third-party APIs blindly |
+
+### B. Scan Metadata
+
+- **Scanner:** Claude Code Security Scanner
+- **OWASP Web Version:** Latest
+- **OWASP API Version:** Latest
+- **Scan Duration:** {{DURATION}}
+- **Files Analyzed:** {{FILES_COUNT}}
+
+### C. Files Scanned
+
+**Backend ({{API_FILES_COUNT}} files):**
+- Controllers, Services, Guards, DTOs, Entities
+
+**Frontend ({{WEB_FILES_COUNT}} files):**
+- Components, Services, Guards, Interceptors
+
+**Configuration ({{CONFIG_FILES_COUNT}} files):**
+- package.json, .env files, Docker configs
+
+---
+
+**Report Generated by Claude Code OWASP Security Scanner**
+
+*For questions or clarification, re-run `/security-scan` with specific category.*
