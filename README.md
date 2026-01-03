@@ -59,6 +59,27 @@ your-project/
 echo "security-reports/" >> .gitignore
 ```
 
+## Optional: Optimize for Your Tech Stack
+
+After installation, you can optimize the security scanner for your specific codebase. This reduces scan time and improves accuracy by removing irrelevant checks (e.g., removing Django patterns from a Node.js project).
+
+Run this prompt in Claude Code:
+
+```
+I just installed the security-scan command in .claude/. Please:
+
+1. Analyze my codebase to detect my tech stack (frameworks, ORMs, auth libraries, infrastructure)
+2. Read the command files in .claude/commands/security-scan.md and .claude/security/agents/
+3. Optimize each security agent by:
+   - Removing Glob/Grep patterns for technologies I don't use
+   - Prioritizing vulnerability patterns for my actual frameworks
+   - Adding project-specific security patterns based on my code conventions
+   - Adjusting severity levels based on my stack's security best practices
+4. Keep the agent structure, OWASP mappings, and output format unchanged
+
+Show me what you'll change before applying.
+```
+
 ## Usage
 
 In Claude Code, run the security scan command:
