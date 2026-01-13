@@ -100,7 +100,20 @@ Use `AskUserQuestion` to confirm or get corrections.
 
 Based on scope, spawn Task agents for each security domain.
 
-### Full Scan Agents (run sequentially)
+**CRITICAL: SEQUENTIAL BATCH EXECUTION**
+- Do NOT spawn all agents in parallel (causes context limit exhaustion)
+- Run agents in batches of **maximum 2 agents at a time**
+- Wait for each batch to complete before starting the next
+- Between batches, summarize findings and clear agent context
+
+**Execution Order:**
+1. **Batch 1:** Agent 1 (Auth & Access) + Agent 2 (Injection)
+2. **Batch 2:** Agent 3 (Crypto & Data) + Agent 4 (Config & Infra)
+3. **Batch 3:** Agent 5 (API-Specific) + Agent 6 (Design & Logging)
+4. **Batch 4:** Agent 7 (Secret Scanner) + Agent 8 (License Compliance)
+5. **Batch 5:** Agent 9 (CVE Checker) + conditional agents (10, 11)
+
+### Full Scan Agents (run in batches of 2)
 
 #### OWASP Agents (Always Run)
 
