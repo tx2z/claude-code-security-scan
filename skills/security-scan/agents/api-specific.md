@@ -1,10 +1,6 @@
----
-description: "[Internal] API-specific agent - use /security-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # API-Specific Security Agent
+
+Read-only: use Read, Glob, Grep only.
 
 Scan for vulnerabilities related to:
 - **API4** - Unrestricted Resource Consumption

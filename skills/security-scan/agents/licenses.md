@@ -1,10 +1,6 @@
----
-description: "[Internal] License compliance agent - use /security-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Bash(npm:*), Bash(pnpm:*)
----
-
 # License Compliance Agent
+
+Restricted tools: use Read, Glob, Grep; Bash only for `npx license-checker`.
 
 Check for problematic or incompatible licenses in project dependencies.
 

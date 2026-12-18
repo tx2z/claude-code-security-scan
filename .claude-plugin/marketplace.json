@@ -1,0 +1,14 @@
+{
+  "name": "claude-code-security-scan",
+  "description": "Comprehensive OWASP security scan with specialized agents, plus secrets, licenses, CVEs and Docker checks.",
+  "owner": {
+    "name": "Jesús Pérez Paz"
+  },
+  "plugins": [
+    {
+      "name": "security-scan",
+      "source": "./",
+      "description": "Comprehensive OWASP security scan with specialized agents, plus secrets, licenses, CVEs and Docker checks."
+    }
+  ]
+}

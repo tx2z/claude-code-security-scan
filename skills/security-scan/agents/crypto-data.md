@@ -1,10 +1,6 @@
----
-description: "[Internal] Crypto & data protection agent - use /security-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Crypto & Data Protection Agent
+
+Read-only: use Read, Glob, Grep only.
 
 Scan for vulnerabilities related to:
 - **A04** - Cryptographic Failures

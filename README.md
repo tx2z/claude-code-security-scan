@@ -1,6 +1,6 @@
 # Claude Code Security Scan
 
-A comprehensive security scanning command for [Claude Code](https://claude.ai/claude-code) that performs OWASP-based vulnerability analysis using specialized AI agents.
+A comprehensive security scanning plugin for [Claude Code](https://claude.ai/claude-code) that performs OWASP-based vulnerability analysis using specialized AI agents.
 
 ## Features
 
@@ -17,72 +17,62 @@ A comprehensive security scanning command for [Claude Code](https://claude.ai/cl
 - [Claude Code CLI](https://claude.ai/claude-code) installed and configured
 - A project to scan
 
-## Installation
+## Install
 
-1. Clone or download this repository
-2. Copy the folders to your project's `.claude/` directory:
+### A. As a plugin
 
-```bash
-# From your project root
-cp -r path/to/claude-code-security-scan/commands .claude/
-cp -r path/to/claude-code-security-scan/security .claude/
+```
+/plugin marketplace add tx2z/claude-code-security-scan
+/plugin install security-scan@claude-code-security-scan
 ```
 
-Your project structure should look like:
+The skill is invoked as `/security-scan:security-scan`. It is also in the tx2z/claude-code-commands marketplace as `security-scan@claude-code-commands`.
+
+### B. Manual copy
+
+```bash
+git clone https://github.com/tx2z/claude-code-security-scan
+mkdir -p /path/to/project/.claude/skills
+cp -R claude-code-security-scan/skills/security-scan /path/to/project/.claude/skills/
+```
+
+The skill is then invoked as `/security-scan`. Your project structure should look like:
+
 ```
 your-project/
 ├── .claude/
-│   ├── commands/
-│   │   └── security-scan.md
-│   └── security/
-│       ├── agents/
-│       │   ├── auth-access.md
-│       │   ├── injection.md
-│       │   ├── crypto-data.md
-│       │   ├── config-infra.md
-│       │   ├── api-specific.md
-│       │   ├── design-logging.md
-│       │   ├── secrets.md
-│       │   ├── licenses.md
-│       │   ├── cve-check.md
-│       │   ├── dependency-audit.md
-│       │   └── docker-security.md
-│       └── templates/
-│           └── report-template.md
+│   └── skills/
+│       └── security-scan/
+│           ├── SKILL.md
+│           ├── agents/
+│           │   ├── auth-access.md
+│           │   ├── injection.md
+│           │   ├── crypto-data.md
+│           │   ├── config-infra.md
+│           │   ├── api-specific.md
+│           │   ├── design-logging.md
+│           │   ├── secrets.md
+│           │   ├── licenses.md
+│           │   ├── cve-check.md
+│           │   ├── dependency-audit.md
+│           │   └── docker-security.md
+│           └── templates/
+│               └── report-template.md
 ├── src/
 └── ...
 ```
 
-3. (Optional) Add `security-reports/` to your `.gitignore`:
+(Optional) Add `security-reports/` to your `.gitignore`:
 
 ```bash
 echo "security-reports/" >> .gitignore
 ```
 
-## Optional: Optimize for Your Tech Stack
-
-After installation, you can optimize the security scanner for your specific codebase. This reduces scan time and improves accuracy by removing irrelevant checks (e.g., removing Django patterns from a Node.js project).
-
-Run this prompt in Claude Code:
-
-```
-I just installed the security-scan command in .claude/. Please:
-
-1. Analyze my codebase to detect my tech stack (frameworks, ORMs, auth libraries, infrastructure)
-2. Read the command files in .claude/commands/security-scan.md and .claude/security/agents/
-3. Optimize each security agent by:
-   - Removing Glob/Grep patterns for technologies I don't use
-   - Prioritizing vulnerability patterns for my actual frameworks
-   - Adding project-specific security patterns based on my code conventions
-   - Adjusting severity levels based on my stack's security best practices
-4. Keep the agent structure, OWASP mappings, and output format unchanged
-
-Show me what you'll change before applying.
-```
-
 ## Usage
 
-In Claude Code, run the security scan command:
+Installed as a plugin, the command is `/security-scan:security-scan`; with the manual copy it is `/security-scan`. The examples below use the short form.
+
+Run the security scan skill (`/security-scan` after a manual copy, `/security-scan:security-scan` as a plugin):
 
 ```
 /security-scan
@@ -179,11 +169,11 @@ The scanner auto-detects and adapts to:
 
 ## Customization
 
-To adapt for your specific needs:
+To customise, use the manual copy and edit `.claude/skills/security-scan/...` in your project (a plugin install is overwritten on update).
 
-1. **Tech stack detection** - Modify Step 1 in `security-scan.md`
-2. **Agent behavior** - Edit individual agents in `security/agents/`
-3. **Report format** - Modify `security/templates/report-template.md`
+1. **Tech stack detection** - Modify Step 1 in `skills/security-scan/SKILL.md`
+2. **Agent behavior** - Edit individual agents in `skills/security-scan/agents/`
+3. **Report format** - Modify `skills/security-scan/templates/report-template.md`
 4. **Severity thresholds** - Adjust in agent files
 
 ## Contributing

@@ -1,10 +1,6 @@
----
-description: "[Internal] Secret scanner agent - use /security-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Secret Scanner Agent
+
+Read-only: use Read, Glob, Grep only.
 
 Detect hardcoded secrets, API keys, passwords, and sensitive credentials in the codebase.
 

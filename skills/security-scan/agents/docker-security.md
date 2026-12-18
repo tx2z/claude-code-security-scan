@@ -1,10 +1,6 @@
----
-description: "[Internal] Docker security agent - use /security-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Docker Security Agent
+
+Read-only: use Read, Glob, Grep only.
 
 Scan Dockerfiles and docker-compose files for security issues.
 
