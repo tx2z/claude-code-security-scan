@@ -1,10 +1,6 @@
----
-description: "[Internal] Dependency audit agent - use /security-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Bash(npm audit:*), Bash(pnpm audit:*), Bash(yarn audit:*), Bash(pip audit:*), Bash(pip-audit:*), Bash(bundle audit:*), Bash(cargo audit:*), Bash(safety:*)
----
-
 # Dependency Audit Agent
+
+Restricted tools: use Read, Glob, Grep; Bash only for read-only audit commands: npm audit, pnpm audit, yarn audit, pip-audit, safety check, pipenv check, bundle audit, cargo audit, govulncheck.
 
 Run native package manager security audits to detect vulnerable dependencies.
 

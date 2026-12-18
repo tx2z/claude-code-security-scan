@@ -1,10 +1,6 @@
----
-description: "[Internal] Injection agent - use /security-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Injection Security Agent
+
+Read-only: use Read, Glob, Grep only.
 
 Scan for vulnerabilities related to:
 - **A05** - Injection (SQL, NoSQL, OS Command, LDAP, XSS)

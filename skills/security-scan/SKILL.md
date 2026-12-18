@@ -1,7 +1,9 @@
 ---
-description: Run comprehensive OWASP security scan with specialized agents (project)
-allowed-tools: Bash(ls:*), Bash(cat:*), Bash(find:*), Bash(pnpm audit:*), Bash(npm audit:*), Bash(yarn audit:*), Bash(pip-audit:*), Read, Glob, Grep, Edit, Write, Task, AskUserQuestion, WebSearch
-argument-hint: [scope: full|quick|api-only|web-only|secrets-only|category:A01-A10|category:API1-API10]
+name: security-scan
+description: Run a comprehensive OWASP security scan with specialized agents
+argument-hint: "[scope: full|quick|api-only|web-only|secrets-only|category:A01-A10|category:API1-API10]"
+allowed-tools: Read Glob Grep Edit Write Agent AskUserQuestion WebSearch Bash(ls *) Bash(cat *) Bash(find *) Bash(pnpm audit *) Bash(npm audit *) Bash(yarn audit *) Bash(pip-audit *) Bash(safety *) Bash(pipenv check *) Bash(bundle audit *) Bash(cargo audit *) Bash(govulncheck *) Bash(npx license-checker *)
+disable-model-invocation: true
 ---
 
 # Security Scanner
@@ -98,13 +100,14 @@ Use `AskUserQuestion` to confirm or get corrections.
 
 ## Step 2: Run Security Agents
 
-Based on scope, spawn Task agents for each security domain.
+Based on scope, spawn Agent subagents for each security domain.
 
 **CRITICAL: SEQUENTIAL BATCH EXECUTION**
 - Do NOT spawn all agents in parallel (causes context limit exhaustion)
 - Run agents in batches of **maximum 2 agents at a time**
 - Wait for each batch to complete before starting the next
 - Between batches, summarize findings and clear agent context
+- Tell each spawned agent to read its prompt file at the path given in its `Read:` line before it starts, and to follow it
 
 **Execution Order:**
 1. **Batch 1:** Agent 1 (Auth & Access) + Agent 2 (Injection)
@@ -119,61 +122,61 @@ Based on scope, spawn Task agents for each security domain.
 
 **Agent 1: Auth & Access Control**
 - Categories: A01, A07, API1, API2, API3, API5
-- Read: `.claude/security/agents/auth-access.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/auth-access.md`
 - Prompt: Include detected tech stack, focus on auth/access patterns
 
 **Agent 2: Injection**
 - Categories: A05
-- Read: `.claude/security/agents/injection.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/injection.md`
 - Prompt: Include ORM type, check for SQL/NoSQL/XSS/Command injection
 
 **Agent 3: Crypto & Data Protection**
 - Categories: A04, A08
-- Read: `.claude/security/agents/crypto-data.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/crypto-data.md`
 - Prompt: Check encryption, hashing, sensitive data exposure
 
 **Agent 4: Config & Infrastructure**
 - Categories: A02, A03, API8
-- Read: `.claude/security/agents/config-infra.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/config-infra.md`
 - Prompt: Check security headers, CORS, dependencies
 
 **Agent 5: API-Specific**
 - Categories: API4, API6, API7, API9, API10
-- Read: `.claude/security/agents/api-specific.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/api-specific.md`
 - Prompt: Check rate limiting, SSRF, business logic
 
 **Agent 6: Design & Logging**
 - Categories: A06, A09, A10
-- Read: `.claude/security/agents/design-logging.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/design-logging.md`
 - Prompt: Check secure design, logging, error handling
 
 #### Additional Security Agents (Always Run)
 
 **Agent 7: Secret Scanner**
 - Purpose: Detect hardcoded secrets, API keys, passwords, tokens
-- Read: `.claude/security/agents/secrets.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/secrets.md`
 - Prompt: Scan for AWS keys, API tokens, passwords, private keys, .env files
 
 **Agent 8: License Compliance**
 - Purpose: Check for problematic licenses (GPL, AGPL in commercial projects)
-- Read: `.claude/security/agents/licenses.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/licenses.md`
 - Prompt: Check package.json, requirements.txt, etc. for license issues
 
 **Agent 9: CVE Checker**
 - Purpose: Check for known CVE vulnerabilities in dependencies
-- Read: `.claude/security/agents/cve-check.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/cve-check.md`
 - Prompt: Check dependency versions against known CVEs, use WebSearch if needed
 
 #### Conditional Agents (Run if detected)
 
 **Agent 10: Dependency Audit** (if package manager detected)
 - Condition: Run only if `package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `requirements.txt`, etc. exists
-- Read: `.claude/security/agents/dependency-audit.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/dependency-audit.md`
 - Prompt: Run native audit command (npm audit, pnpm audit, pip-audit, etc.)
 
 **Agent 11: Docker Security** (if Docker files detected)
 - Condition: Run only if `Dockerfile` or `docker-compose.yml` exists
-- Read: `.claude/security/agents/docker-security.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/docker-security.md`
 - Prompt: Check Dockerfile and docker-compose for security issues
 
 ### Quick Scan Agents
@@ -217,7 +220,7 @@ Aggregate all findings and:
 
 Create report at: `security-reports/YYYY-MM-DD-HHmm-scan.md`
 
-Use the template from `.claude/security/templates/report-template.md`
+Use the template from `${CLAUDE_SKILL_DIR}/templates/report-template.md`
 
 Report structure:
 1. **Executive Summary** - Severity counts, risk assessment
@@ -307,7 +310,7 @@ If user confirms, for each Critical/High finding:
 
 ## Customization Points
 
-To adapt for other projects, modify:
+To adapt it, install it with the manual copy (a plugin install is overwritten on update) and modify:
 
 1. **Tech stack detection** (Step 1) - Add patterns for your frameworks
 2. **Agent prompts** (Step 2) - Customize for your tech stack

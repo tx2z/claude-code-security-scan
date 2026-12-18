@@ -1,10 +1,6 @@
----
-description: "[Internal] Auth & access control agent - use /security-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Auth & Access Control Security Agent
+
+Read-only: use Read, Glob, Grep only.
 
 Scan for vulnerabilities related to:
 - **A01** - Broken Access Control

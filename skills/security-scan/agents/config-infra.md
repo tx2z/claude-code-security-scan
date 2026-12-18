@@ -1,10 +1,6 @@
----
-description: "[Internal] Config & infrastructure agent - use /security-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Bash(pnpm audit:*), Bash(npm audit:*)
----
-
 # Configuration & Infrastructure Agent
+
+Restricted tools: use Read, Glob, Grep; Bash only for pnpm audit, npm audit commands.
 
 Scan for vulnerabilities related to:
 - **A02** - Security Misconfiguration
